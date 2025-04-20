@@ -20,11 +20,11 @@ package org.ABAKBM;
 public class CurrentEncryption implements EncryptionStrategy {
     @Override
     public String encrypt(String data) {
-        return data; // No encryption
+        return data; // No encryption currently
     }
 
     @Override
     public String decrypt(String encryptedData) {
-        return encryptedData; // No decryption needed
+        return encryptedData; // No decryption needed right now
     }
 }
