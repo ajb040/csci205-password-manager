@@ -22,7 +22,7 @@ import java.util.Map;
 
 public class PasswordManager {
     private final EncryptionStrategy encryptionStrategy;
-    private final Map<String, String> passwordStore;
+    private final Map<String, PasswordEntry> passwordStore;
 
 
     public PasswordManager(EncryptionStrategy encryptionStrategy){
@@ -30,14 +30,21 @@ public class PasswordManager {
         this.passwordStore = new HashMap<>();
     }
 
-    public void addPassword(String username, String password){
-        String encryptedPassword = encryptionStrategy.encrypt(password);
-        passwordStore.put(username, encryptedPassword);
-
+    public boolean deleteCredentials(String service) {
+        return passwordStore.remove(service) != null;
     }
-    public String getPassword(String username) {
-        String encryptedPassword = passwordStore.get(username);
-        return encryptionStrategy.decrypt(encryptedPassword);
+
+    public void addCredentials(String service, String userId, String password) {
+        String encryptedPassword = encryptionStrategy.encrypt(password);
+        passwordStore.put(service, new PasswordEntry(userId, encryptedPassword));
+    }
+
+    public PasswordEntry getCredentials(String service) {
+        PasswordEntry entry = passwordStore.get(service);
+        if (entry == null) return null;
+
+        String decryptedPassword = encryptionStrategy.decrypt(entry.getPassword());
+        return new PasswordEntry(entry.getUserId(), decryptedPassword);
     }
 
 }
