@@ -27,75 +27,9 @@
 
 package org.ABAKBM;
 
-<<<<<<< HEAD
-public class PasswordManager {
-    private PasswordGenerator passwordGenerator;
-    private PasswordHealthAnalyzer healthAnalyzer;
-    private ActivityLogger activityLogger;
-    private CategoryManager categoryManager;
-    private User currentUser;
-    //private AuthenticationSystem authSystem;
-    //private EncryptionService encryptionService;
-    //private DatabaseManager dbManager;
-
-    public PasswordManager() {
-        //initialize components
-    }
-
-    public boolean login(String username, String password) {
-        return false;
-    }
-
-    public void logout() {
-
-    }
-
-    public void addNewPassword(String website, String username, String password, String url, String notes, String category) {
-
-    }
-
-    public void deletePassword(PasswordEntry entry) {
-
-    }
-
-    public void updatePassword(PasswordEntry entry, String newPassword) {
-
-    }
-
-    public String generateNewPassword(int length, boolean useUpper, boolean useLower, boolean useNumbers, boolean useSpecial) {
-        return null;
-    }
-
-    public void createNewUser(String username, String masterPassword) {
-
-    }
-
-    public String generateHealthReport() {
-        return null;
-    }
-=======
 import java.util.HashMap;
 import java.util.Map;
 
 public class PasswordManager {
-    private final EncryptionStrategy encryptionStrategy;
-    private final Map<String, String> passwordStore;
 
-
-    public PasswordManager(EncryptionStrategy encryptionStrategy){
-        this.encryptionStrategy = encryptionStrategy;
-        this.passwordStore = new HashMap<>();
-    }
-
-    public void addPassword(String username, String password){
-        String encryptedPassword = encryptionStrategy.encrypt(password);
-        passwordStore.put(username, encryptedPassword);
-
-    }
-    public String getPassword(String username) {
-        String encryptedPassword = passwordStore.get(username);
-        return encryptionStrategy.decrypt(encryptedPassword);
-    }
-
->>>>>>> main
 }
