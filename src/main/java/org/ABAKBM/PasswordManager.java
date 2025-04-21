@@ -31,5 +31,39 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class PasswordManager {
+    public boolean login = false;
+    private String MasterPassword;
+    private String MasterUsername;
+
+    private Map<String, String> passwordStore;
+
+    public PasswordManager() {
+        passwordStore = new HashMap<>();
+    }
+
+    public void addPassword(String website, String password) {
+        passwordStore.put(website, password);
+    }
+
+    public String getPassword(String website) {
+        return passwordStore.get(website);
+    }
+
+    public void removePassword(String website) {
+        passwordStore.remove(website);
+    }
+
+    public boolean hasPassword(String website) {
+        return passwordStore.containsKey(website);
+    }
+
+    public void updatePassword(String website, String newPassword) {
+        if (passwordStore.containsKey(website)) {
+            passwordStore.put(website, newPassword);
+        } else {
+            System.out.println("No password found for the specified website.");
+        }
+    }
+
 
 }
