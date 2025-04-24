@@ -65,6 +65,7 @@ public class AuthenticationManager {
      * Log out the current user.
      */
     public void logout() {
+
         loggedInUser = null;
     }
 
@@ -73,6 +74,7 @@ public class AuthenticationManager {
      * @return true if a user is logged in
      */
     public boolean isLoggedIn() {
+
         return loggedInUser != null;
     }
 
@@ -81,6 +83,7 @@ public class AuthenticationManager {
      * @return User object or null if not logged in
      */
     public User getLoggedInUser() {
+
         return loggedInUser;
     }
 }

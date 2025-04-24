@@ -18,82 +18,105 @@ package org.ABAKBM;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class AuthenticationTest {
-
-    private User user1;
-    private User user2;
-    private PasswordManager pm1;
-    private PasswordManager pm2;
+    private AuthenticationManager authManager;
+    private PasswordManager pm;
+    private static final String USER1 = "bennett";
+    private static final String USER2 = "andrew";
+    private static final String PASS1 = "pass123";
+    private static final String PASS2 = "secure456";
 
     @BeforeEach
     void setUp() {
-        user1 = new User("bennett", "pass123");
-        user2 = new User("andrew", "secure456");
-        pm1 = new PasswordManager(user1);
-        pm2 = new PasswordManager(user2);
+        authManager = new AuthenticationManager();
+        authManager.registerUser(USER1, PASS1);
+        authManager.registerUser(USER2, PASS2);
+        pm = new PasswordManager(authManager);
     }
 
     @Test
     void testLoginSuccess() {
-        assertTrue(user1.login("pass123"));
-        assertTrue(user1.isLoggedIn());
+        assertTrue(authManager.login(USER1, PASS1));
+        assertTrue(authManager.isLoggedIn());
+        assertEquals(USER1, authManager.getLoggedInUser().getUsername());
     }
 
     @Test
     void testLoginFailure() {
-        assertFalse(user2.login("wrongpass"));
-        assertFalse(user2.isLoggedIn());
+        assertFalse(authManager.login(USER2, "wrongpass"));
+        assertFalse(authManager.isLoggedIn());
     }
 
     @Test
     void testAddPasswordWithoutLogin() {
-        pm1.addPassword("gmail.com", "pass123");
-        assertNull(pm1.getPassword("gmail.com"));
+        pm.addPassword("gmail.com", USER1, "pass123");
+        assertNull(pm.getPassword("gmail.com"));
     }
 
     @Test
     void testAddAndRetrievePasswordAfterLogin() {
-        user1.login("pass123");
-        pm1.addPassword("gmail.com", "gmailPass123");
-        assertEquals("gmailPass123", pm1.getPassword("gmail.com"));
+        authManager.login(USER1, PASS1);
+        pm.addPassword("gmail.com", USER1, "gmailPass123");
+        assertEquals("gmailPass123", pm.getPassword("gmail.com"));
     }
 
     @Test
     void testAccessOtherUsersPasswords() {
-        user1.login("pass123");
-        pm1.addPassword("gmail.com", "gmailPass123");
+        // User1 adds password
+        authManager.login(USER1, PASS1);
+        pm.addPassword("gmail.com", USER1, "gmailPass123");
+        authManager.logout();
 
-        user2.login("secure456");
-        assertNull(pm2.getPassword("gmail.com")); // pm2 is user2's manager
+        // User2 tries to access
+        authManager.login(USER2, PASS2);
+        assertNull(pm.getPassword("gmail.com"));
     }
 
     @Test
     void testLogoutBlocksAccess() {
-        user1.login("pass123");
-        pm1.addPassword("youtube.com", "ytPass123");
-
-        user1.logout();
-        assertNull(pm1.getPassword("youtube.com"));
+        authManager.login(USER1, PASS1);
+        pm.addPassword("youtube.com", USER1, "ytPass123");
+        authManager.logout();
+        assertNull(pm.getPassword("youtube.com"));
     }
 
     @Test
     void testPasswordUpdateAfterLogin() {
-        user1.login("pass123");
-        pm1.addPassword("instagram.com", "insta123");
-        pm1.updatePassword("instagram.com", "newInsta456");
-        assertEquals("newInsta456", pm1.getPassword("instagram.com"));
+        authManager.login(USER1, PASS1);
+        pm.addPassword("instagram.com", USER1, "insta123");
+        pm.updatePassword("instagram.com", "newInsta456");
+        assertEquals("newInsta456", pm.getPassword("instagram.com"));
     }
 
     @Test
     void testRemovePasswordAfterLogin() {
-        user1.login("pass123");
-        pm1.addPassword("snapchat.com", "snap123");
-        assertTrue(pm1.hasPassword("snapchat.com"));
+        authManager.login(USER1, PASS1);
+        pm.addPassword("snapchat.com", USER1, "snap123");
+        assertTrue(pm.hasPassword("snapchat.com"));
 
-        pm1.removePassword("snapchat.com");
-        assertFalse(pm1.hasPassword("snapchat.com"));
+        pm.removePassword("snapchat.com");
+        assertFalse(pm.hasPassword("snapchat.com"));
+    }
+
+    @Test
+    void testUserIsolation() {
+        // User1 creates entry
+        authManager.login(USER1, PASS1);
+        pm.addPassword("github.com", USER1, "ghPass123");
+        authManager.logout();
+
+        // User2 creates entry with same website
+        authManager.login(USER2, PASS2);
+        pm.addPassword("github.com", USER2, "ghSecure456");
+
+        // Verify separate entries
+        assertEquals("ghSecure456", pm.getPassword("github.com"));
+        authManager.logout();
+
+        // Verify user1's entry remains intact
+        authManager.login(USER1, PASS1);
+        assertEquals("ghPass123", pm.getPassword("github.com"));
     }
 }

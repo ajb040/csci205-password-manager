@@ -19,38 +19,39 @@ package org.ABAKBM;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordManagerTest {
-
-    private User user;
+    private AuthenticationManager authManager;
     private PasswordManager passwordManager;
+    private static final String TEST_USER = "testUser";
+    private static final String TEST_PASS = "testPass";
 
     @BeforeEach
     void setUp() {
-        user = new User("testUser", "testPass");
-        passwordManager = new PasswordManager(user);
-        user.login("testPass"); // Ensure user is logged in before every test
+        authManager = new AuthenticationManager();
+        authManager.registerUser(TEST_USER, TEST_PASS);
+        authManager.login(TEST_USER, TEST_PASS);
+        passwordManager = new PasswordManager(authManager);
     }
 
     @Test
     void testAddPassword() {
-        passwordManager.addPassword("example.com", "pass123");
+        passwordManager.addPassword("example.com", TEST_USER, "pass123");
         assertTrue(passwordManager.hasPassword("example.com"));
         assertEquals("pass123", passwordManager.getPassword("example.com"));
     }
 
     @Test
     void testGetPassword() {
-        passwordManager.addPassword("site.com", "securePass");
+        passwordManager.addPassword("site.com", TEST_USER, "securePass");
         String retrievedPassword = passwordManager.getPassword("site.com");
         assertEquals("securePass", retrievedPassword);
     }
 
     @Test
     void testRemovePassword() {
-        passwordManager.addPassword("delete.com", "deleteMe");
+        passwordManager.addPassword("delete.com", TEST_USER, "deleteMe");
         passwordManager.removePassword("delete.com");
         assertFalse(passwordManager.hasPassword("delete.com"));
         assertNull(passwordManager.getPassword("delete.com"));
@@ -58,7 +59,7 @@ class PasswordManagerTest {
 
     @Test
     void testHasPasswordWhenPresent() {
-        passwordManager.addPassword("check.com", "check123");
+        passwordManager.addPassword("check.com", TEST_USER, "check123");
         assertTrue(passwordManager.hasPassword("check.com"));
     }
 
@@ -69,7 +70,7 @@ class PasswordManagerTest {
 
     @Test
     void testUpdatePasswordWhenPresent() {
-        passwordManager.addPassword("update.com", "oldPass");
+        passwordManager.addPassword("update.com", TEST_USER, "oldPass");
         passwordManager.updatePassword("update.com", "newPass");
         assertEquals("newPass", passwordManager.getPassword("update.com"));
     }
@@ -77,13 +78,14 @@ class PasswordManagerTest {
     @Test
     void testUpdatePasswordWhenAbsent() {
         passwordManager.updatePassword("missing.com", "somePass");
-        assertFalse(passwordManager.hasPassword("missing.com"), "Should not create new entry when updating nonexistent key");
+        assertFalse(passwordManager.hasPassword("missing.com"),
+                "Should not create new entry when updating nonexistent key");
     }
 
     @Test
     void testMultiplePasswordsStoredIndependently() {
-        passwordManager.addPassword("site1.com", "pass1");
-        passwordManager.addPassword("site2.com", "pass2");
+        passwordManager.addPassword("site1.com", TEST_USER, "pass1");
+        passwordManager.addPassword("site2.com", TEST_USER, "pass2");
 
         assertEquals("pass1", passwordManager.getPassword("site1.com"));
         assertEquals("pass2", passwordManager.getPassword("site2.com"));
@@ -91,26 +93,48 @@ class PasswordManagerTest {
 
     @Test
     void testOverwritePassword() {
-        passwordManager.addPassword("site.com", "firstPass");
-        passwordManager.addPassword("site.com", "secondPass");
+        passwordManager.addPassword("site.com", TEST_USER, "firstPass");
+        passwordManager.updatePassword("site.com", "secondPass");
         assertEquals("secondPass", passwordManager.getPassword("site.com"));
     }
 
     @Test
     void testAccessWithoutLogin() {
-        user.logout(); // Force logout
-        passwordManager.addPassword("locked.com", "shouldNotAdd");
+        authManager.logout();
+        passwordManager.addPassword("locked.com", TEST_USER, "shouldNotAdd");
         assertNull(passwordManager.getPassword("locked.com"));
         assertFalse(passwordManager.hasPassword("locked.com"));
     }
 
     @Test
     void testReLoginRestoresAccess() {
-        user.logout();
+        authManager.logout();
         assertNull(passwordManager.getPassword("site.com"));
 
-        user.login("testPass");
-        passwordManager.addPassword("relogin.com", "backAgain");
+        authManager.login(TEST_USER, TEST_PASS);
+        passwordManager.addPassword("relogin.com", TEST_USER, "backAgain");
         assertEquals("backAgain", passwordManager.getPassword("relogin.com"));
+    }
+
+    @Test
+    void testUserSpecificStorage() {
+        // Add password for test user
+        passwordManager.addPassword("shared.com", TEST_USER, "user1Pass");
+
+        // Create second user
+        authManager.registerUser("anotherUser", "diffPass");
+        authManager.logout();
+
+        // Login as second user
+        authManager.login("anotherUser", "diffPass");
+        passwordManager.addPassword("shared.com", "anotherUser", "user2Pass");
+
+        // Verify separate storage
+        assertEquals("user2Pass", passwordManager.getPassword("shared.com"));
+
+        // Switch back to original user
+        authManager.logout();
+        authManager.login(TEST_USER, TEST_PASS);
+        assertEquals("user1Pass", passwordManager.getPassword("shared.com"));
     }
 }
