@@ -51,7 +51,7 @@ public class PasswordEntry {
     }
 
     public void updateDetails(String websiteOrApp, String username, String url, String notes) {
-        if (websiteOrApp == null && !websiteOrApp.isEmpty()) {
+        if (websiteOrApp != null && !websiteOrApp.isEmpty()) {
             this.websiteOrApp = websiteOrApp;
         }
         if (username != null && !username.isEmpty()) {
