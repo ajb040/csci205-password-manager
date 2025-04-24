@@ -24,11 +24,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordManagerTest {
 
+    private User user;
     private PasswordManager passwordManager;
 
     @BeforeEach
     void setUp() {
-        passwordManager = new PasswordManager();
+        user = new User("testUser", "testPass");
+        passwordManager = new PasswordManager(user);
+        user.login("testPass"); // Ensure user is logged in before every test
     }
 
     @Test
@@ -91,5 +94,23 @@ class PasswordManagerTest {
         passwordManager.addPassword("site.com", "firstPass");
         passwordManager.addPassword("site.com", "secondPass");
         assertEquals("secondPass", passwordManager.getPassword("site.com"));
+    }
+
+    @Test
+    void testAccessWithoutLogin() {
+        user.logout(); // Force logout
+        passwordManager.addPassword("locked.com", "shouldNotAdd");
+        assertNull(passwordManager.getPassword("locked.com"));
+        assertFalse(passwordManager.hasPassword("locked.com"));
+    }
+
+    @Test
+    void testReLoginRestoresAccess() {
+        user.logout();
+        assertNull(passwordManager.getPassword("site.com"));
+
+        user.login("testPass");
+        passwordManager.addPassword("relogin.com", "backAgain");
+        assertEquals("backAgain", passwordManager.getPassword("relogin.com"));
     }
 }

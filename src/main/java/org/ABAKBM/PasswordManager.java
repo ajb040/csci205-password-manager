@@ -34,30 +34,47 @@ public class PasswordManager {
     public boolean login = false;
     private String MasterPassword;
     private String MasterUsername;
+    private User owner;
 
     private Map<String, String> passwordStore;
 
-    public PasswordManager() {
-        passwordStore = new HashMap<>();
+    public PasswordManager(User user) {
+        this.owner = user;
+        this.passwordStore = new HashMap<>();
     }
 
     public void addPassword(String website, String password) {
+        if (!owner.isLoggedIn()){
+            return;
+        }
         passwordStore.put(website, password);
     }
 
     public String getPassword(String website) {
+        if (!owner.isLoggedIn()){
+            return null;
+        }
         return passwordStore.get(website);
     }
 
     public void removePassword(String website) {
+        if (!owner.isLoggedIn()){
+            return;
+        }
         passwordStore.remove(website);
     }
 
     public boolean hasPassword(String website) {
+        if (!owner.isLoggedIn()){
+            return false;
+        }
         return passwordStore.containsKey(website);
     }
 
     public void updatePassword(String website, String newPassword) {
+        if (!owner.isLoggedIn()){
+            return;
+        }
         if (passwordStore.containsKey(website)) {
             passwordStore.put(website, newPassword);
         } else {

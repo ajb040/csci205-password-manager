@@ -27,6 +27,7 @@ public class User {
     private String masterPassword;
     private Map<String, List<PasswordEntry>> categories;
     private List<PasswordEntry> allPasswords;
+    private boolean loggedIn = false;
 
     /**
      * Constructor to create a new user with a username and master password
@@ -44,6 +45,22 @@ public class User {
         categories.put("Default", new ArrayList<>());
     }
 
+    public boolean login(String password) {
+        if (verifyMasterPassword(password)) {
+            loggedIn = true;
+            return true;
+        }
+        return false;
+    }
+
+    public void logout() {
+        loggedIn = false;
+    }
+
+    public boolean isLoggedIn() {
+        return loggedIn;
+    }
+
     /**
      * Store a new password entry
      *
@@ -51,7 +68,7 @@ public class User {
      * @return true if successful
      */
     public boolean storePasswordEntry(PasswordEntry entry) {
-        if(entry == null) {
+        if(!loggedIn || entry == null) {
             return false;
         }
 
@@ -78,6 +95,9 @@ public class User {
      * @return The password entry if found, null otherwise
      */
     public PasswordEntry retrievePasswordEntry(String websiteOrApp) {
+        if (!loggedIn){
+            return null;
+        }
         for (PasswordEntry entry: allPasswords) {
             if (entry.getWebsiteOrApp().equals(websiteOrApp)) {
                 return entry;
@@ -88,6 +108,9 @@ public class User {
     }
 
     public boolean organizePasswordsIntoCategory(String category, List<PasswordEntry> entries) {
+        if (!loggedIn){
+            return false;
+        }
         if (category == null || category.isEmpty() || entries == null) {
             return false;
         }
@@ -108,6 +131,9 @@ public class User {
     }
 
     public List<PasswordEntry> searchThroughStoredPasswords(String keyword) {
+        if (!loggedIn){
+            return null;
+        }
         List<PasswordEntry> results = new ArrayList<>();
 
         if (keyword == null || keyword.isEmpty()) {
@@ -126,6 +152,9 @@ public class User {
     }
 
     public List<PasswordEntry> getPasswordsByCategory(String category) {
+        if (!loggedIn){
+            return null;
+        }
         if (categories.containsKey(category)) {
             return new ArrayList<>(categories.get(category));
         }
@@ -137,11 +166,14 @@ public class User {
     }
 
     public List<PasswordEntry> getAllPasswords() {
+        if(!loggedIn) {
+            return null;
+        }
         return new ArrayList<>(allPasswords);
     }
 
     public boolean removePasswordEntry(PasswordEntry entry) {
-        if (entry == null) {
+        if (!loggedIn || entry == null) {
             return false;
         }
 
@@ -153,10 +185,16 @@ public class User {
     }
 
     public String getUsername() {
+        if (!loggedIn) {
+            return null;
+        }
         return username;
     }
 
     public void setUsername(String username) {
+        if (!loggedIn) {
+            return;
+        }
         this.username = username;
     }
 

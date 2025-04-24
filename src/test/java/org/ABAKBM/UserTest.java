@@ -33,8 +33,8 @@ class UserTest {
     @BeforeEach
     void setUp() {
         user = new User("bennett", "securePass123");
+        user.login("securePass123");
 
-        // Creating PasswordEntry objects with the full constructor
         entry1 = new PasswordEntry("gmail.com", "bennettUser", "pass1", "http://gmail.com", "notes1", "email");
         entry2 = new PasswordEntry("yahoo.com", "benny", "pass2", "http://yahoo.com", "some note", "");
     }
@@ -164,5 +164,25 @@ class UserTest {
     void testSetMasterPasswordFailsWithWrongCurrentPassword() {
         user.setMasterPassword("wrongPass", "newPass456");
         assertFalse(user.verifyMasterPassword("newPass456"));
+    }
+
+    @Test
+    void testLoginLogoutFlow() {
+        user.logout();
+        assertFalse(user.isLoggedIn());
+
+        assertTrue(user.login("securePass123"));
+        assertTrue(user.isLoggedIn());
+
+        user.logout();
+        assertFalse(user.isLoggedIn());
+    }
+
+    @Test
+    void testStoreAndRetrieveWhileLoggedOut() {
+        user.logout();
+        assertFalse(user.storePasswordEntry(entry1));
+        assertNull(user.retrievePasswordEntry("gmail.com"));
+        assertNull(user.getAllPasswords());
     }
 }
