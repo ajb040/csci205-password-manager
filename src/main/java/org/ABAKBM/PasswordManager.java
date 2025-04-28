@@ -18,15 +18,29 @@ package org.ABAKBM;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * PasswordManager class to manage password entries for a user.
+ * It allows adding, retrieving, updating, and removing password entries.
+ */
 public class PasswordManager {
     private final AuthenticationManager authManager;
     private final Map<String, PasswordEntry> temporaryCache;
 
+    /**
+     * Constructor for PasswordManager.
+     * @param authManager the AuthenticationManager instance to check user login status
+     */
     public PasswordManager(AuthenticationManager authManager) {
         this.authManager = authManager;
         this.temporaryCache = new HashMap<>();
     }
 
+    /**
+     * Adds a password entry for the logged-in user.
+     * @param website the website or application name
+     * @param username the username associated with the password
+     * @param encryptedPassword the encrypted password
+     */
     public void addPassword(String website, String username, String encryptedPassword) {
         if (!authManager.isLoggedIn()) {
             return;
@@ -38,6 +52,11 @@ public class PasswordManager {
         temporaryCache.put(website, entry);
     }
 
+    /**
+     * Retrieves the password entry for a specific website or application.
+     * @param website the website or application name
+     * @return the encrypted password if found, null otherwise
+     */
     public String getPassword(String website) {
         if (!authManager.isLoggedIn()) {
             return null;
@@ -52,6 +71,11 @@ public class PasswordManager {
         return null;
     }
 
+    /**
+     * Removes a password entry for the logged-in user.
+     * @param website the website or application name
+     * @return true if the entry was removed successfully, false otherwise
+     */
     public boolean removePassword(String website) {
         if (!authManager.isLoggedIn()) {
             return false;
@@ -66,6 +90,11 @@ public class PasswordManager {
         return currentUser.removePasswordEntry(entry);
     }
 
+    /**
+     * Checks if a password entry exists for the specified website or application.
+     * @param website the website or application name
+     * @return true if the entry exists, false otherwise
+     */
     public boolean hasPassword(String website) {
         if (!authManager.isLoggedIn()) {
             return false;
@@ -76,6 +105,11 @@ public class PasswordManager {
         return entry != null;
     }
 
+    /**
+     * Updates the password entry for a specific website or application.
+     * @param website the website or application name
+     * @param newEncryptedPassword the new encrypted password
+     */
     public void updatePassword(String website, String newEncryptedPassword) {
         if (!authManager.isLoggedIn()) {
             return;
@@ -89,6 +123,9 @@ public class PasswordManager {
         }
     }
 
+    /**
+     * Clears the temporary cache of password entries.
+     */
     public void clearCache() {
         temporaryCache.clear();
     }

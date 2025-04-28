@@ -29,6 +29,16 @@ public class PasswordEntry {
     private Date modificationDate;
     private String category;
 
+    /**
+     * Constructor for PasswordEntry.
+     *
+     * @param websiteOrApp      the name of the website or application
+     * @param username          the username associated with the password
+     * @param encryptedPassword the encrypted password
+     * @param url               the URL of the website or application
+     * @param notes             additional notes about the entry
+     * @param category          category of the password entry
+     */
     public PasswordEntry(String websiteOrApp, String username, String encryptedPassword,
                          String url, String notes, String category) {
         this.websiteOrApp = websiteOrApp;
@@ -41,15 +51,31 @@ public class PasswordEntry {
         this.modificationDate = new Date();
     }
 
+    /**
+     * Constructor for PasswordEntry with default values for URL and notes.
+     *
+     * @param websiteOrApp      the name of the website or application
+     * @param username          the username associated with the password
+     * @param encryptedPassword the encrypted password
+     */
     public PasswordEntry(String websiteOrApp, String username, String encryptedPassword) {
         this(websiteOrApp, username, encryptedPassword, "", "", "Default");
     }
+
 
     public void updatePassword(String newEncryptedPassword) {
         this.encryptedPassword = newEncryptedPassword;
         this.modificationDate = new Date();
     }
 
+    /**
+     * Updates the details of the password entry.
+     *
+     * @param websiteOrApp the new name of the website or application
+     * @param username     the new username associated with the password
+     * @param url          the new URL of the website or application
+     * @param notes        additional notes about the entry
+     */
     public void updateDetails(String websiteOrApp, String username, String url, String notes) {
         if (websiteOrApp != null && !websiteOrApp.isEmpty()) {
             this.websiteOrApp = websiteOrApp;
@@ -66,22 +92,34 @@ public class PasswordEntry {
         this.modificationDate = new Date();
     }
 
+    /**
+     * Gets the age of the password in days.
+     *
+     * @return the age of the password in days
+     */
     public long getPasswordAge() {
         Date now = new Date();
         long diff = now.getTime() - modificationDate.getTime();
         return diff / (1000 * 60 * 60 * 24); // Convert milliseconds to days
     }
 
+
     public String getWebsiteOrApp() {
         return websiteOrApp;
     }
 
+    /**
+     * Sets the website or application name and updates the modification date.
+     *
+     * @param websiteOrApp the new name of the website or application
+     */
     public void setWebsiteOrApp(String websiteOrApp) {
         if (websiteOrApp != null && !websiteOrApp.isEmpty()) {
             this.websiteOrApp = websiteOrApp;
             this.modificationDate = new Date();
         }
     }
+
 
     public String getUsername() {
         return username;
