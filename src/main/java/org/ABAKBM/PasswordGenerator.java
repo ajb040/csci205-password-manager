@@ -20,6 +20,11 @@ package org.ABAKBM;
 import java.security.SecureRandom;
 
 
+/**
+ * PasswordGenerator class to create secure random passwords.
+ * The generated password will contain at least one uppercase letter,
+ * one lowercase letter, one digit, and one special character.
+ */
 public class PasswordGenerator {
     private static final int PASSWORD_LENGTH = 12;
     private static final String UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -28,6 +33,12 @@ public class PasswordGenerator {
     private static final String SYMBOLS = "!@#$%^&*_=+-/";
     private static final SecureRandom RANDOM = new SecureRandom();
 
+    /**
+     * Generates a random password with at least one uppercase letter, one lowercase letter,
+     * one digit, and one special character.
+     *
+     * @return a randomly generated password
+     */
     public static String generatePassword() {
         char[] password = new char[PASSWORD_LENGTH];
         String allChars = UPPER + LOWER + NUMBERS + SYMBOLS;
@@ -54,6 +65,12 @@ public class PasswordGenerator {
         return new String(password);
     }
 
+    /**
+     * Generates a random character from the given character set.
+     *
+     * @param characterSet the set of characters to choose from
+     * @return a random character from the character set
+     */
     private static char getRandomChar(String characterSet) {
         return characterSet.charAt(RANDOM.nextInt(characterSet.length()));
     }
