@@ -114,6 +114,16 @@ public class User {
         this.username = username;
     }
 
+    /**
+     * Get the master password - added for file storage purposes.
+     * In a production environment, this should have additional security measures.
+     *
+     * @return the master password
+     */
+    public String getMasterPassword() {
+        return masterPassword;
+    }
+
     public boolean verifyMasterPassword(String password) {
         return masterPassword.equals(password);
     }
