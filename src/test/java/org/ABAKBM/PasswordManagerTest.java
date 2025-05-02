@@ -26,10 +26,12 @@ class PasswordManagerTest {
     private PasswordManager passwordManager;
     private static final String TEST_USER = "testUser";
     private static final String TEST_PASS = "testPass";
+    private EncryptionManager encryptionManager;
 
     @BeforeEach
     void setUp() {
-        authManager = new AuthenticationManager();
+        encryptionManager = new EncryptionManager();
+        authManager = new AuthenticationManager(encryptionManager);
         authManager.registerUser(TEST_USER, TEST_PASS);
         authManager.login(TEST_USER, TEST_PASS);
         passwordManager = new PasswordManager(authManager);

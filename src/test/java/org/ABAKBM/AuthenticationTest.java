@@ -27,10 +27,13 @@ class AuthenticationTest {
     private static final String USER2 = "andrew";
     private static final String PASS1 = "pass123";
     private static final String PASS2 = "secure456";
+    private EncryptionManager encryptionManager;
+
 
     @BeforeEach
     void setUp() {
-        authManager = new AuthenticationManager();
+        encryptionManager = new EncryptionManager();
+        authManager = new AuthenticationManager(encryptionManager);
         authManager.registerUser(USER1, PASS1);
         authManager.registerUser(USER2, PASS2);
         pm = new PasswordManager(authManager);
