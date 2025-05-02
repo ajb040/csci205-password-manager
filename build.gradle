@@ -7,6 +7,15 @@
 // 2023-Spring - Modified testLogging events
 // 2025-Spring - Updated to prepare for some deprecation
 
+// Gradle build file
+// CSCI 205 - Software Engineering and Design
+// Bucknell University
+// Author - B. King / L. Romano
+// Update Log
+// 2022-Fall - added javamodularity, updated versions of javafxplugin
+// 2023-Spring - Modified testLogging events
+// 2025-Spring - Updated to prepare for some deprecation
+
 plugins{
     id 'application'
     id 'java'
@@ -36,7 +45,7 @@ test {
 
 javafx {
     version = "21"
-    modules = [ 'javafx.controls', 'javafx.fxml' ]
+    modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.graphics' ]
 }
 
 dependencies {
@@ -46,7 +55,7 @@ dependencies {
 
 application {
     mainModule.set("csci205_final")
-    mainClass.set("org.ABAKBM.Main")
+    mainClass.set("org.ABAKBM.PasswordManagerApp")
 
     if (project.hasProperty("mainClass")) {
         mainClass.set(project.property("mainClass").toString())
@@ -67,3 +76,6 @@ def createJavaFXTask(String taskName, String description, String mainClassName) 
         ]
     }
 }
+
+// Create a specific task for running the password manager application
+createJavaFXTask('runPasswordManager', 'Run the Password Manager Application', 'org.ABAKBM.PasswordManagerApp')
