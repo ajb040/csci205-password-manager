@@ -1,16 +1,22 @@
 # CSCI 205 - Software Engineering and Design
 Bucknell University
 Lewisburg, PA
+
 ### Course Info
-Instructor: name here
-Semester: Enter the semester here
+Instructor: Professor Romano
+Semester: Spring 2025
+
 ## Team Information
-List team members
-List 1-2 relevant sentences about each member, including year
-and major
+Team Members:
+Product Owner: Bennett McKeon - Sophomore, Computer Science
+Scrum Master: Andrew Bond - Sophomore, Computer Science and Engineering
+Developer: Aiden Kim - Sophomore, Computer Science
+
 ## Project Information
-*Write a few sentences about your project. This can be done
-later, as you may not quite know all the details yet.*
+This is a secure password manager that allows users to store their passwords in a secure and encrypted format. 
+The application uses AES encryption to encrypt the passwords and stores them in a local file. 
+The application also includes a password generator that can create strong passwords for the user.
+Incorporates a GUI for ease of use and accessibility along with sorting and searching features for the password list.
+
 ## How to run it
-*IMPORTANT - Update this with information about how to build
-and run your project!
+To run this project, put "./gradlew runPasswordManger" in the terminal.
