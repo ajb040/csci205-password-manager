@@ -2,7 +2,7 @@
  * CSCI 205 - Software Engineering and Design
  * Spring 2025
  *
- * Name: Andrew Bond
+ * Name: Bennett McKeon, Andrew Bond
  * Date: 4/28/2025
  * Time: 1:53 AM
  *
@@ -40,15 +40,43 @@ public class EncrpytionManagerTest {
     }
 
     @Test
-    void testEncryptNull() {
-        String encrypted = encryptionManager.encrypt(null);
-        assertNull(encrypted);
+    void testEncryptDifferentValuesProduceDifferentResults() {
+        String password1 = "password123";
+        String password2 = "password124";
+
+        String encrypted1 = encryptionManager.encrypt(password1);
+        String encrypted2 = encryptionManager.encrypt(password2);
+
+        assertNotEquals(encrypted1, encrypted2);
     }
 
     @Test
-    void testDecryptNull() {
-        String decrypted = encryptionManager.decrypt(null);
-        assertNull(decrypted);
+    void testEncryptSameValueTwiceProducesSameResult() {
+        String password = "samePassword";
+
+        String encrypted1 = encryptionManager.encrypt(password);
+        String encrypted2 = encryptionManager.encrypt(password);
+
+        assertEquals(encrypted1, encrypted2);
     }
 
+    @Test
+    void testBase64KeyNonEmpty() {
+        String base64Key = encryptionManager.getBase64Key();
+        assertNotNull(base64Key);
+        assertFalse(base64Key.isEmpty());
+    }
+
+    @Test
+    void testCreateEncryptionManagerWithKey() {
+        String base64Key = encryptionManager.getBase64Key();
+        EncryptionManager encryptionManager2 = new EncryptionManager(base64Key);
+
+        String password = "testPassword";
+        String encrypted1 = encryptionManager.encrypt(password);
+        String encrypted2 = encryptionManager2.encrypt(password);
+
+        assertEquals(encrypted1, encrypted2);
+        assertEquals(password, encryptionManager2.decrypt(encrypted1));
+    }
 }

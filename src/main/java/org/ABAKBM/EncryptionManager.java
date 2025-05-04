@@ -69,6 +69,10 @@ public class EncryptionManager {
      * @return the encrypted password as a Base64 encoded string
      */
     public String encrypt(String password) {
+        if (password == null) {
+            return null;
+        }
+
         try {
             Cipher cipher = Cipher.getInstance(ALGORITHM);
             cipher.init(Cipher.ENCRYPT_MODE, encryptKey);
@@ -86,6 +90,10 @@ public class EncryptionManager {
      * @return the decrypted password
      */
     public String decrypt(String encryptedPassword) {
+        if (encryptedPassword == null) {
+            return null;
+        }
+
         try {
             Cipher cipher = Cipher.getInstance(ALGORITHM);
             cipher.init(Cipher.DECRYPT_MODE, encryptKey);
@@ -105,6 +113,4 @@ public class EncryptionManager {
     public String getBase64Key() {
         return Base64.getEncoder().encodeToString(encryptKey.getEncoded());
     }
-
-
 }
