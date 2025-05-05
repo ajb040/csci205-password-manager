@@ -646,77 +646,81 @@ public class PasswordManagerView {
         alert.setTitle("Password Generator");
         alert.setHeaderText("Generate a Secure Password");
 
-        VBox content = new VBox(10);
-        content.setPadding(new Insets(10));
+        // Generate initial password
+        String initial = PasswordGenerator.generatePassword();
 
-        // Generate the password
-        String generatedPassword = PasswordGenerator.generatePassword();
-
-        // Create a masked text field
+        // Masked field
         PasswordField passwordField = new PasswordField();
-        passwordField.setText(generatedPassword);
+        passwordField.setText(initial);
         passwordField.setEditable(false);
+        passwordField.setPrefWidth(250);
 
-        // Create visible text field
+        // Visible field
         TextField passwordVisible = new TextField();
-        passwordVisible.setText(generatedPassword);
+        passwordVisible.setText(initial);
         passwordVisible.setEditable(false);
-        passwordVisible.setManaged(false);
+        passwordVisible.setPrefWidth(250);
         passwordVisible.setVisible(false);
 
-        // Stack pane to hold both
-        StackPane passwordPane = new StackPane();
-        passwordPane.getChildren().addAll(passwordField, passwordVisible);
+        // StackPane to overlap them
+        StackPane passwordPane = new StackPane(passwordField, passwordVisible);
+        passwordPane.setPrefWidth(250);
 
         // Toggle button
         ToggleButton showButton = new ToggleButton("Show Password");
-        showButton.setOnAction(e -> {
-            if (showButton.isSelected()) {
-                passwordField.setVisible(false);
-                passwordVisible.setVisible(true);
-                showButton.setText("Hide Password");
-            } else {
-                passwordField.setVisible(true);
-                passwordVisible.setVisible(false);
-                showButton.setText("Show Password");
-            }
-        });
+        passwordField.visibleProperty().bind(showButton.selectedProperty().not());
+        passwordVisible.visibleProperty().bind(showButton.selectedProperty());
+        showButton.selectedProperty().addListener((obs, oldV, newV) ->
+                showButton.setText(newV ? "Hide Password" : "Show Password")
+        );
 
-        // Copy button
         Button copyButton = new Button("Copy to Clipboard");
         copyButton.setOnAction(e -> {
-            copyToClipboard(generatedPassword);
+            String current = passwordVisible.isVisible()
+                    ? passwordVisible.getText()
+                    : passwordField.getText();
+            copyToClipboard(current);
+
             copyButton.setText("Copied!");
             copyButton.setDisable(true);
 
-            // Reset button after 2 seconds
-            javafx.animation.PauseTransition pause = new javafx.animation.PauseTransition(
-                    javafx.util.Duration.seconds(2));
-            pause.setOnFinished(event -> {
+            // create the transition
+            javafx.animation.PauseTransition pause =
+                    new javafx.animation.PauseTransition(javafx.util.Duration.seconds(2));
+            // configure its end‑of‑pause behavior
+            pause.setOnFinished(evt -> {
                 copyButton.setText("Copy to Clipboard");
                 copyButton.setDisable(false);
             });
+            // now play it
             pause.play();
         });
 
         // Regenerate button
-        Button regenerateButton = new Button("Generate Another");
-        regenerateButton.setOnAction(e -> {
-            String newPassword = PasswordGenerator.generatePassword();
-            passwordField.setText(newPassword);
-            passwordVisible.setText(newPassword);
+        Button regenerate = new Button("Generate Another");
+        regenerate.setOnAction(e -> {
+            String next = PasswordGenerator.generatePassword();
+            passwordField.setText(next);
+            passwordVisible.setText(next);
+            copyButton.setText("Copy to Clipboard");
+            copyButton.setDisable(false);
         });
 
-        // Add all to content
-        content.getChildren().addAll(
+        HBox controls = new HBox(10, showButton, copyButton, regenerate);
+        VBox content = new VBox(10,
                 new Label("Here's a secure password you can use:"),
                 passwordPane,
-                new HBox(10, showButton, copyButton, regenerateButton)
+                controls
         );
+        content.setPadding(new Insets(10));
 
         alert.getDialogPane().setContent(content);
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
+        alert.getDialogPane().setMinWidth(Region.USE_PREF_SIZE);
+
         alert.showAndWait();
     }
+
 
     /**
      * Shows a confirmation dialog for deletion.
