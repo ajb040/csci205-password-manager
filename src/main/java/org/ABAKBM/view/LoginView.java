@@ -220,11 +220,6 @@ public class LoginView {
         confirmPasswordField.setPromptText("Confirm your master password");
         confirmBox.getChildren().addAll(confirmLabel, confirmPasswordField);
 
-        // Warning label
-        Label warningLabel = new Label("Your master password is used to encrypt all your data. Make sure it's strong and don't forget it!");
-        warningLabel.setWrapText(true);
-        warningLabel.setTextFill(Color.web("#d32f2f"));
-        warningLabel.setMaxWidth(Double.MAX_VALUE);
 
         // Buttons
         HBox buttonBox = new HBox(10);
@@ -252,7 +247,6 @@ public class LoginView {
                 usernameBox,
                 passwordBox,
                 confirmBox,
-                warningLabel,
                 buttonBox,
                 regStatusLabel);
     }
