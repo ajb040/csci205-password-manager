@@ -19,4 +19,4 @@ The application also includes a password generator that can create strong passwo
 Incorporates a GUI for ease of use and accessibility along with sorting and searching features for the password list.
 
 ## How to run it
-To run this project, put "./gradlew runPasswordManger" in the terminal.
+To run this project, put "./gradlew runPasswordManager" in the terminal.
