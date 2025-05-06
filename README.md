@@ -216,6 +216,10 @@ Our Password Manager successfully addresses the critical need for secure passwor
 
 The project demonstrated our team's ability to analyze complex requirements, design an effective solution, and implement it with security as a priority. The experience provided valuable lessons in team collaboration, software engineering practices, and security implementation that will inform our approach to future projects.
 
+
+## Video Presentation
+Here is a link to our video: https://drive.google.com/file/d/1mLYczHrnzpnb75QbiDg5LwhLDIATo9mE/view?usp=sharing
+
 ## How to Run the Project
 To run this project, execute the following command in the terminal from the project root directory:
 ```
