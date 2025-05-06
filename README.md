@@ -65,15 +65,11 @@ The core architecture revolves around these main components:
 
 The application follows several well-defined workflows, illustrated in our UML diagrams:
 
-![State Diagram](design/StateDiagram.png)
-
 The state diagram shows the application's lifecycle through different states:
 - **InitialState**: Application startup and encryption key management
 - **LoginState**: User authentication and registration
 - **LoggedInState**: Password management operations
 - **LoggingOutState**: Secure session termination
-
-![Sequence Diagram](design/SequenceDiagram.png)
 
 The sequence diagram illustrates key interactions between components, including:
 - Authentication flow
