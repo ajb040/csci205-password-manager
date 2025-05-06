@@ -221,7 +221,3 @@ To run this project, execute the following command in the terminal from the proj
 ```
 ./gradlew runPasswordManager
 ```
-On Windows systems, use:
-```
-gradlew.bat runPasswordManager
-```
